@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+{% block title %}Correo Seguro | CryptoSafe COLVISEG{% endblock %}
+{% block content %}
+<div class="module-header">
+    <a href="{{ url_for('dashboard') }}" class="back-link">← Volver al panel</a>
+    <span class="tag">CONFIDENCIALIDAD EN COMUNICACIONES</span>
+    <h1>📧 Módulo de Correo Seguro</h1>
+    <p>Protege el contenido de tus mensajes mediante cifrado AES-256-GCM y verifica su integridad al descifrarlos.</p>
+</div>
+<div class="crypto-container">
+    <section class="crypto-panel">
+        <h2>🔐 Cifrar mensaje</h2>
+        <form id="formCifrarCorreo">
+            <label>Destinatario</label>
+            <input type="email" id="destinatarioCorreo" placeholder="destinatario@colviseg.com">
+            <label>Asunto</label>
+            <input type="text" id="asuntoCorreo" placeholder="Asunto del mensaje">
+            <label>Mensaje</label>
+            <textarea id="mensajeCorreo" placeholder="Escribe el mensaje que deseas proteger..." required></textarea>
+            <label>Contraseña de cifrado</label>
+            <input type="password" id="claveCorreo" placeholder="Ingresa una contraseña segura" required>
+            <button type="submit" id="btnCifrarCorreo" class="btn-primary">🔒 Cifrar mensaje</button>
+        </form>
+        <div id="resultadoCifradoCorreo" class="hidden">
+            <div class="result-box">
+                <h3 class="status-success">✓ Mensaje cifrado</h3>
+                <label>Paquete cifrado para compartir</label>
+                <textarea id="paqueteCorreo" readonly></textarea>
+                <button type="button" class="btn-secondary" onclick="copiarPaqueteCorreo()">Copiar paquete</button>
+                <button type="button" class="btn-secondary" onclick="descargarPaqueteCorreo()">Descargar paquete</button>
+            </div>
+        </div>
+    </section>
+    <section class="crypto-panel">
+        <h2>🔓 Descifrar mensaje</h2>
+        <form id="formDescifrarCorreo">
+            <label>Paquete cifrado recibido</label>
+            <textarea id="paqueteRecibidoCorreo" placeholder="Pega aquí el paquete cifrado..." required></textarea>
+            <label>Contraseña de descifrado</label>
+            <input type="password" id="claveDescifrarCorreo" placeholder="Ingresa la contraseña compartida" required>
+            <button type="submit" id="btnDescifrarCorreo" class="btn-primary">🔓 Descifrar mensaje</button>
+        </form>
+        <div id="resultadoDescifradoCorreo" class="hidden">
+            <div class="result-box">
+                <h3 class="status-success">✓ Mensaje descifrado</h3>
+                <label>Contenido original</label>
+                <textarea id="mensajeDescifradoCorreo" readonly></textarea>
+            </div>
+        </div>
+    </section>
+    <section class="crypto-panel">
+        <h2>📚 Información criptográfica</h2>
+        <div class="info-crypto">
+            <p><strong>Algoritmo:</strong> AES-256-GCM</p>
+            <p><strong>Derivación de clave:</strong> PBKDF2</p>
+            <p><strong>Función hash:</strong> SHA-256</p>
+            <p><strong>Iteraciones:</strong> 600.000</p>
+            <p><strong>Protección:</strong> Confidencialidad e integridad.</p>
+            <p><strong>Aplicación:</strong> Protección de mensajes de correo.</p>
+        </div>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='js/correo_seguro.js') }}"></script>
+{% endblock %}

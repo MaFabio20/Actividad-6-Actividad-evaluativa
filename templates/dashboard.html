@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Panel | CryptoSafe COLVISEG{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <span class="tag">CENTRO DE SEGURIDAD</span>
+
+    <h1>Panel criptográfico</h1>
+
+    <p>
+        Selecciona uno de los mecanismos criptográficos
+        para realizar pruebas y proteger información.
+    </p>
+</section>
+
+<section class="module-grid">
+
+    <a href="/modulo/hash" class="module-card">
+        <span>🔑</span>
+        <h3>Hash SHA-256</h3>
+        <p>Generación y verificación de huellas digitales.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/hmac" class="module-card">
+        <span>🔏</span>
+        <h3>HMAC</h3>
+        <p>Autenticación e integridad de mensajes.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/rsa" class="module-card">
+        <span>🔐</span>
+        <h3>RSA</h3>
+        <p>Generación y administración de claves asimétricas.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/firma" class="module-card">
+        <span>✍️</span>
+        <h3>Firma digital</h3>
+        <p>Firmar documentos y verificar su autenticidad.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/aes" class="module-card">
+        <span>📁</span>
+        <h3>AES-GCM</h3>
+        <p>Cifrado autenticado de archivos y mensajes.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/hibrido" class="module-card">
+        <span>🔄</span>
+        <h3>Cifrado híbrido</h3>
+        <p>Combinación de RSA y AES.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/certificados" class="module-card">
+        <span>📜</span>
+        <h3>Certificados digitales</h3>
+        <p>Generación y validación de certificados.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/ssh" class="module-card">
+        <span>🌐</span>
+        <h3>Comunicación SSH</h3>
+        <p>Simulación de comunicación segura.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+    <a href="/modulo/correo" class="module-card">
+        <span>✉️</span>
+        <h3>Correo seguro</h3>
+        <p>Protección criptográfica de mensajes.</p>
+        <small>Explorar módulo →</small>
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}Firma Digital | CryptoSafe COLVISEG{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Volver al panel principal
+    </a>
+
+    <span class="tag">AUTENTICIDAD Y NO REPUDIO</span>
+
+    <h1>🔏 Módulo de Firma Digital</h1>
+
+    <p>
+        Permite generar firmas digitales mediante criptografía RSA-PSS
+        y comprobar la autenticidad e integridad de los documentos
+        utilizando SHA-256.
+    </p>
+
+</div>
+
+<div class="crypto-container">
+
+    <!-- SECCIÓN 1: FIRMAR DOCUMENTO -->
+
+    <section class="crypto-panel">
+
+        <h2>✍️ Firmar documento</h2>
+
+        <p>
+            Ingresa el documento y la clave privada RSA para generar
+            su firma digital.
+        </p>
+
+        <form id="formFirma">
+
+            <label for="documentoFirma">
+                Documento que deseas firmar
+            </label>
+
+            <textarea
+                id="documentoFirma"
+                placeholder="Escribe aquí el contenido del documento..."
+                required></textarea>
+
+            <label for="privadaFirma">
+                Clave privada RSA
+            </label>
+
+            <textarea
+                id="privadaFirma"
+                placeholder="-----BEGIN PRIVATE KEY-----"
+                required></textarea>
+
+            <p class="nota">
+                Utiliza la clave privada generada en el módulo RSA.
+            </p>
+
+            <button type="submit" id="btnFirmar" class="btn-primary">
+                🔐 Firmar documento
+            </button>
+
+        </form>
+
+        <div id="resultadoFirma" class="hidden">
+
+            <div class="result-box">
+
+                <h3 class="status-success">
+                    ✓ Documento firmado
+                </h3>
+
+                <label for="firmaResultado">
+                    Firma digital generada
+                </label>
+
+                <textarea
+                    id="firmaResultado"
+                    placeholder="Aquí aparecerá la firma digital..."
+                    readonly></textarea>
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    onclick="copiarFirma()">
+                    Copiar firma
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECCIÓN 2: VERIFICAR FIRMA -->
+
+    <section class="crypto-panel">
+
+        <h2>🛡️ Verificar firma digital</h2>
+
+        <p>
+            Comprueba que el documento no haya sido modificado y que
+            la firma corresponda a la clave pública utilizada.
+        </p>
+
+        <form id="formVerificarFirma">
+
+            <label for="documentoVerificar">
+                Documento que deseas verificar
+            </label>
+
+            <textarea
+                id="documentoVerificar"
+                placeholder="Contenido del documento..."
+                required></textarea>
+
+            <label for="firmaVerificar">
+                Firma digital
+            </label>
+
+            <textarea
+                id="firmaVerificar"
+                placeholder="Pega aquí la firma digital..."
+                required></textarea>
+
+            <label for="publicaVerificar">
+                Clave pública RSA
+            </label>
+
+            <textarea
+                id="publicaVerificar"
+                placeholder="-----BEGIN PUBLIC KEY-----"
+                required></textarea>
+
+            <button type="submit" id="btnVerificar" class="btn-primary">
+                ✔ Verificar firma
+            </button>
+
+        </form>
+
+        <div id="resultadoVerificacionFirma" class="result-box">
+
+            <strong>Resultado de la verificación:</strong>
+
+            <p id="resultadoVerificacion">
+                Pendiente de verificación.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECCIÓN 3: INFORMACIÓN -->
+
+    <section class="crypto-panel">
+
+        <h2>📚 Información criptográfica</h2>
+
+        <div class="info-crypto">
+
+            <p><strong>Algoritmo:</strong> RSA-PSS</p>
+
+            <p><strong>Función hash:</strong> SHA-256</p>
+
+            <p><strong>Clave:</strong> RSA 2048 bits</p>
+
+            <p><strong>Firma:</strong> Clave privada</p>
+
+            <p><strong>Verificación:</strong> Clave pública</p>
+
+            <p><strong>Propósito:</strong> Integridad y autenticidad.</p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/firma.js') }}"></script>
+
+{% endblock %}

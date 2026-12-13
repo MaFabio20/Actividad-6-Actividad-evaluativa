@@ -1,0 +1,402 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6fb;
+    color: #202b3c;
+}
+
+.header {
+    background: #101b32;
+    color: white;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.logo h2 {
+    font-size: 22px;
+}
+
+.logo small {
+    color: #aab7d0;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header nav a:hover {
+    color: #a78bfa;
+}
+
+.main-container {
+    width: 86%;
+    max-width: 1250px;
+    min-height: calc(100vh - 155px);
+    margin: auto;
+    padding: 55px 0;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101b32, #243b67);
+    color: white;
+    padding: 75px 55px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.tag {
+    display: inline-block;
+    background: #7654d8;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #d0d8e8;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-icon {
+    font-size: 115px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: #7956df;
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #6240c6;
+}
+
+.features,
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.feature-card,
+.module-card {
+    background: white;
+    border: 1px solid #e5e9f2;
+    padding: 28px;
+    border-radius: 14px;
+    transition: .25s;
+}
+
+.feature-card span,
+.module-card span {
+    font-size: 35px;
+}
+
+.feature-card h3,
+.module-card h3 {
+    margin: 15px 0 10px;
+    color: #182641;
+}
+
+.feature-card p,
+.module-card p {
+    color: #69768b;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.module-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    border-color: #7956df;
+    box-shadow: 0 10px 25px #253b6715;
+}
+
+.module-card small {
+    display: block;
+    color: #7956df;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.dashboard-header h1 {
+    margin: 20px 0 10px;
+    font-size: 34px;
+}
+
+.dashboard-header p {
+    color: #69768b;
+}
+
+.footer {
+    background: #101b32;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer small {
+    color: #aab7d0;
+    display: block;
+    margin-top: 7px;
+}
+
+@media(max-width: 800px) {
+    .features,
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-icon {
+        display: none;
+    }
+}
+
+/* =================================
+   MODULOS CRIPTOGRAFICOS
+================================= */
+
+.module-header {
+    margin-bottom: 35px;
+}
+
+.module-header h1 {
+    font-size: 34px;
+    margin: 20px 0 10px;
+    color: #182641;
+}
+
+.module-header p {
+    color: #69768b;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #7956df;
+    text-decoration: none;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.crypto-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.crypto-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #e5e9f2;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.crypto-panel h2 {
+    font-size: 19px;
+    color: #182641;
+    margin-bottom: 22px;
+}
+
+.crypto-panel label {
+    display: block;
+    font-weight: 600;
+    color: #34425b;
+    margin: 17px 0 9px;
+    font-size: 13px;
+}
+
+.crypto-panel textarea,
+.crypto-panel input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.crypto-panel textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.crypto-panel textarea:focus,
+.crypto-panel input:focus {
+    border-color: #7956df;
+    box-shadow: 0 0 0 3px #7956df15;
+}
+
+.crypto-panel button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.result-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f5f6fc;
+    border: 1px solid #e2e5f1;
+    overflow-wrap: anywhere;
+}
+
+.result-box h3 {
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+.hash-value {
+    background: #101b32;
+    color: #a78bfa;
+    padding: 14px;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 10px 0;
+    user-select: all;
+}
+
+.btn-secondary {
+    background: #e9e4fa;
+    color: #6744c4;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.status-success {
+    color: #16834a;
+    margin: 12px 0;
+}
+
+.status-error {
+    color: #d12c45;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none;
+}
+
+
+
+.info-crypto {
+    background: #f5f6fc;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.info-crypto p {
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e9f2;
+    color: #526078;
+    font-size: 14px;
+}
+
+.info-crypto p:last-child {
+    border-bottom: none;
+}
+
+.crypto-panel > p {
+    color: #69768b;
+    line-height: 1.6;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.crypto-panel .btn-primary {
+    margin-top: 5px;
+}
+
+
+#resultadoClaves {
+    margin-top: 20px;
+}
+
+#resultadoClaves textarea {
+    width: 100%;
+    min-height: 190px;
+    resize: vertical;
+    background: #f5f6fc;
+    color: #25334d;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.crypto-panel textarea[readonly] {
+    cursor: text;
+}
+
+.crypto-panel .result-box {
+    overflow: hidden;
+}
+
+.crypto-panel .result-box button {
+    margin-top: 8px;
+}

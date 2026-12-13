@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cifrado AES | CryptoSafe COLVISEG{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Volver al panel
+    </a>
+
+    <span class="tag">CONFIDENCIALIDAD Y PROTECCIÓN</span>
+
+    <h1>🔐 Cifrado simétrico AES</h1>
+
+    <p>
+        Protege información empresarial mediante cifrado AES.
+        Cifra y descifra mensajes utilizando una clave secreta.
+    </p>
+
+</div>
+
+<div class="crypto-container">
+
+    <!-- CIFRAR MENSAJE -->
+
+    <section class="crypto-panel">
+
+        <h2>🔒 Cifrar mensaje</h2>
+
+        <form id="formCifrarAES">
+
+            <label for="mensajeAES">
+                Mensaje original
+            </label>
+
+            <textarea
+                id="mensajeAES"
+                placeholder="Escribe el mensaje que deseas proteger..."
+                required></textarea>
+
+            <label for="claveAES">
+                Clave secreta
+            </label>
+
+            <input
+                type="text"
+                id="claveAES"
+                placeholder="Ingresa una clave secreta..."
+                required>
+
+            <button type="submit" id="btnCifrarAES" class="btn-primary">
+                🔐 Cifrar mensaje
+            </button>
+
+        </form>
+
+        <div id="resultadoCifradoAES" class="hidden">
+
+            <div class="result-box">
+
+                <h3 class="status-success">
+                    ✓ Mensaje cifrado correctamente
+                </h3>
+
+                <label>Texto cifrado</label>
+
+                <textarea
+                    id="textoCifradoAES"
+                    readonly></textarea>
+
+                <button type="button"
+                    class="btn-secondary"
+                    onclick="copiarCifradoAES()">
+                    Copiar texto cifrado
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESCIFRAR MENSAJE -->
+
+    <section class="crypto-panel">
+
+        <h2>🔓 Descifrar mensaje</h2>
+
+        <form id="formDescifrarAES">
+
+            <label for="cifradoAES">
+                Mensaje cifrado
+            </label>
+
+            <textarea
+                id="cifradoAES"
+                placeholder="Pega aquí el mensaje cifrado..."
+                required></textarea>
+
+            <label for="claveDescifrarAES">
+                Clave secreta
+            </label>
+
+            <input
+                type="text"
+                id="claveDescifrarAES"
+                placeholder="Ingresa la misma clave utilizada para cifrar..."
+                required>
+
+            <button type="submit" id="btnDescifrarAES" class="btn-primary">
+                🔓 Descifrar mensaje
+            </button>
+
+        </form>
+
+        <div id="resultadoDescifradoAES" class="result-box hidden">
+
+            <h3 class="status-success">
+                ✓ Mensaje descifrado
+            </h3>
+
+            <label>Mensaje original</label>
+
+            <textarea
+                id="textoDescifradoAES"
+                readonly></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMACIÓN -->
+
+    <section class="crypto-panel">
+
+        <h2>📚 Información criptográfica</h2>
+
+        <div class="info-crypto">
+
+            <p><strong>Algoritmo:</strong> AES</p>
+
+            <p><strong>Tipo:</strong> Cifrado simétrico</p>
+
+            <p><strong>Operación:</strong> Cifrado y descifrado</p>
+
+            <p><strong>Clave:</strong> Secreta y compartida</p>
+
+            <p><strong>Propósito:</strong> Confidencialidad</p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/aes.js') }}"></script>
+
+{% endblock %}

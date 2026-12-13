@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}SHA-256 | CryptoSafe{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+    <a href="/dashboard" class="back-link">
+        ← Volver al panel
+    </a>
+
+    <span class="tag">MECANISMO DE INTEGRIDAD</span>
+
+    <h1>Verificación SHA-256</h1>
+
+    <p>
+        Calcula huellas digitales de textos y archivos
+        para comprobar que la información no ha sido modificada.
+    </p>
+</div>
+
+<div class="crypto-container">
+
+    <div class="crypto-panel">
+
+        <h2>🔐 Generar hash de texto</h2>
+
+        <form id="formTexto">
+
+            <label>Información a proteger</label>
+
+            <textarea
+                id="texto"
+                placeholder="Escribe aquí un mensaje de COLVISEG..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn-primary">
+                Generar SHA-256
+            </button>
+
+        </form>
+
+        <div id="resultadoTexto" class="result-box hidden">
+            <label>Hash SHA-256 generado</label>
+            <div id="hashTexto" class="hash-value"></div>
+
+            <button onclick="copiarHash('hashTexto')"
+                    class="btn-secondary">
+                Copiar hash
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="crypto-panel">
+
+        <h2>📁 Verificar archivo</h2>
+
+        <form id="formArchivo" enctype="multipart/form-data">
+
+            <label>Seleccionar archivo</label>
+
+            <input type="file" id="archivo" required>
+
+            <button type="submit" class="btn-primary">
+                Calcular hash del archivo
+            </button>
+
+        </form>
+
+        <div id="resultadoArchivo" class="result-box hidden">
+            <label>Hash SHA-256 del archivo</label>
+
+            <div id="hashArchivo" class="hash-value"></div>
+
+            <button onclick="copiarHash('hashArchivo')"
+                    class="btn-secondary">
+                Copiar hash
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="crypto-panel">
+
+        <h2>🛡️ Verificar integridad</h2>
+
+        <form id="formVerificar">
+
+            <label>Hash original</label>
+
+            <input type="text"
+                   id="hashOriginal"
+                   placeholder="Pega el hash original"
+                   required>
+
+            <label>Seleccionar archivo actual</label>
+
+            <input type="file"
+                   id="archivoVerificar"
+                   required>
+
+            <button type="submit" class="btn-primary">
+                Verificar integridad
+            </button>
+
+        </form>
+
+        <div id="resultadoVerificacion"></div>
+
+    </div>
+
+
+    <div class="crypto-panel">
+
+        <h2>🧪 Prueba de manipulación</h2>
+
+        <p>
+            Simula una modificación en un mensaje y
+            observa cómo cambia su huella digital.
+        </p>
+
+        <button id="btnManipular" class="btn-primary">
+            Ejecutar prueba
+        </button>
+
+        <div id="resultadoManipulacion"></div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/hash.js') }}"></script>
+
+{% endblock %}

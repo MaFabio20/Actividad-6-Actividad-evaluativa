@@ -1,0 +1,6 @@
+
+Flask
+cryptography
+paramiko
+pyOpenSSL
+Werkzeug

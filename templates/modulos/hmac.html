@@ -1,0 +1,170 @@
+
+{% extends "base.html" %}
+
+{% block title %}HMAC-SHA256 | CryptoSafe{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+
+    <a href="/dashboard" class="back-link">
+        ← Volver al panel
+    </a>
+
+    <span class="tag">AUTENTICACIÓN DE MENSAJES</span>
+
+    <h1>HMAC-SHA256</h1>
+
+    <p>
+        Genera códigos de autenticación utilizando una clave secreta
+        para comprobar la integridad y autenticidad de los mensajes.
+    </p>
+
+</div>
+
+<div class="crypto-container">
+
+    <!-- GENERAR CLAVE -->
+
+    <div class="crypto-panel">
+
+        <h2>🔑 Generar clave secreta</h2>
+
+        <p>
+            Genera una clave aleatoria de 256 bits
+            para utilizarla en el proceso HMAC.
+        </p>
+
+        <button type="button"
+                id="btnGenerarClave"
+                class="btn-primary">
+            Generar clave
+        </button>
+
+        <div id="resultadoClave" class="result-box hidden">
+
+            <label>Clave secreta hexadecimal</label>
+
+            <div id="claveGenerada" class="hash-value"></div>
+
+            <button type="button"
+                    class="btn-secondary"
+                    onclick="copiarHmac('claveGenerada')">
+                Copiar clave
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- GENERAR HMAC -->
+
+    <div class="crypto-panel">
+
+        <h2>🔏 Generar código HMAC</h2>
+
+        <form id="formHmac">
+
+            <label>Mensaje</label>
+
+            <textarea id="mensajeHmac"
+                placeholder="Escribe un mensaje empresarial..."
+                required></textarea>
+
+            <label>Clave secreta</label>
+
+            <input type="text"
+                   id="claveHmac"
+                   placeholder="Pega la clave hexadecimal"
+                   required>
+
+            <button type="submit" class="btn-primary">
+                Generar HMAC
+            </button>
+
+        </form>
+
+        <div id="resultadoHmac" class="result-box hidden">
+
+            <label>Código HMAC-SHA256</label>
+
+            <div id="codigoHmac" class="hash-value"></div>
+
+            <button type="button"
+                    class="btn-secondary"
+                    onclick="copiarHmac('codigoHmac')">
+                Copiar código
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- VERIFICAR HMAC -->
+
+    <div class="crypto-panel">
+
+        <h2>🛡️ Verificar autenticidad</h2>
+
+        <form id="formVerificarHmac">
+
+            <label>Mensaje recibido</label>
+
+            <textarea id="mensajeVerificar"
+                placeholder="Introduce el mensaje recibido..."
+                required></textarea>
+
+            <label>Clave secreta</label>
+
+            <input type="text"
+                   id="claveVerificar"
+                   placeholder="Introduce la clave secreta"
+                   required>
+
+            <label>Código HMAC recibido</label>
+
+            <input type="text"
+                   id="codigoVerificar"
+                   placeholder="Pega el código HMAC"
+                   required>
+
+            <button type="submit" class="btn-primary">
+                Verificar autenticidad
+            </button>
+
+        </form>
+
+        <div id="resultadoVerificar"></div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN -->
+
+    <div class="crypto-panel">
+
+        <h2>📚 Información criptográfica</h2>
+
+        <div class="info-crypto">
+
+            <p><strong>Algoritmo:</strong> HMAC-SHA256</p>
+
+            <p><strong>Función hash:</strong> SHA-256</p>
+
+            <p><strong>Clave:</strong> 256 bits</p>
+
+            <p><strong>Salida:</strong> 256 bits (64 caracteres hexadecimales)</p>
+
+            <p><strong>Propósito:</strong> Integridad y autenticación.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/hmac.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}RSA | CryptoSafe COLVISEG{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+
+    <a href="/dashboard" class="back-link">
+        ← Volver al panel
+    </a>
+
+    <span class="tag">CRIPTOGRAFÍA ASIMÉTRICA</span>
+
+    <h1>RSA - Generación de claves</h1>
+
+    <p>
+        Genera claves públicas y privadas, cifra información
+        y recupera los mensajes utilizando criptografía RSA.
+    </p>
+
+</div>
+
+<div class="crypto-container">
+
+    <!-- GENERAR CLAVES -->
+
+    <div class="crypto-panel">
+
+        <h2>🔑 Generar par de claves RSA</h2>
+
+        <p>
+            Genera una clave pública y una clave privada
+            utilizando RSA de 2048 bits.
+        </p>
+
+        <button type="button"
+                id="btnGenerarRSA"
+                class="btn-primary">
+            Generar claves RSA
+        </button>
+
+        <div id="resultadoClaves" class="hidden">
+
+            <div class="result-box">
+
+                <label>Clave pública</label>
+
+                <textarea id="clavePublica"
+                          readonly></textarea>
+
+                <button type="button"
+                        class="btn-secondary"
+                        onclick="descargarClave('clavePublica','clave_publica.pem')">
+                    Descargar pública
+                </button>
+
+            </div>
+
+            <div class="result-box">
+
+                <label>Clave privada</label>
+
+                <textarea id="clavePrivada"
+                          readonly></textarea>
+
+                <button type="button"
+                        class="btn-secondary"
+                        onclick="descargarClave('clavePrivada','clave_privada.pem')">
+                    Descargar privada
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CIFRAR -->
+
+    <div class="crypto-panel">
+
+        <h2>🔐 Cifrar mensaje</h2>
+
+        <form id="formCifrarRSA">
+
+            <label>Mensaje original</label>
+
+            <textarea id="mensajeOriginal"
+                      placeholder="Escribe información confidencial..."
+                      required></textarea>
+
+            <label>Clave pública</label>
+
+            <textarea id="publicaCifrar"
+                      placeholder="Pega la clave pública RSA..."
+                      required></textarea>
+
+            <button type="submit" class="btn-primary">
+                Cifrar mensaje
+            </button>
+
+        </form>
+
+        <div id="resultadoCifrado" class="hidden">
+
+            <div class="result-box">
+
+                <label>Mensaje cifrado (hexadecimal)</label>
+
+                <div id="mensajeCifrado" class="hash-value"></div>
+
+                <button type="button"
+                        class="btn-secondary"
+                        onclick="copiarRSA('mensajeCifrado')">
+                    Copiar cifrado
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DESCIFRAR -->
+
+    <div class="crypto-panel">
+
+        <h2>🔓 Descifrar mensaje</h2>
+
+        <form id="formDescifrarRSA">
+
+            <label>Mensaje cifrado</label>
+
+            <textarea id="cifradoDescifrar"
+                      placeholder="Pega el mensaje cifrado..."
+                      required></textarea>
+
+            <label>Clave privada</label>
+
+            <textarea id="privadaDescifrar"
+                      placeholder="Pega la clave privada..."
+                      required></textarea>
+
+            <button type="submit" class="btn-primary">
+                Descifrar mensaje
+            </button>
+
+        </form>
+
+        <div id="resultadoDescifrado"></div>
+
+    </div>
+
+
+    <!-- INFORMACION -->
+
+    <div class="crypto-panel">
+
+        <h2>📚 Información RSA</h2>
+
+        <div class="info-crypto">
+
+            <p><strong>Algoritmo:</strong> RSA</p>
+
+            <p><strong>Tamaño de clave:</strong> 2048 bits</p>
+
+            <p><strong>Exponente público:</strong> 65537</p>
+
+            <p><strong>Padding:</strong> OAEP</p>
+
+            <p><strong>Función hash:</strong> SHA-256</p>
+
+            <p><strong>Propósito:</strong> Confidencialidad.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/rsa.js') }}"></script>
+
+{% endblock %}

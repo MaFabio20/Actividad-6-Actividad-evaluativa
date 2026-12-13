@@ -1,0 +1,143 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cifrado Híbrido | CryptoSafe COLVISEG{% endblock %}
+
+{% block content %}
+
+<div class="module-header">
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Volver al panel
+    </a>
+
+    <span class="tag">CONFIDENCIALIDAD AVANZADA</span>
+
+    <h1>🔐 Cifrado híbrido RSA + AES</h1>
+
+    <p>
+        Protege información combinando cifrado simétrico AES-256-GCM
+        y cifrado asimétrico RSA-OAEP.
+    </p>
+
+</div>
+
+<div class="crypto-container">
+
+    <!-- CIFRAR -->
+
+    <section class="crypto-panel">
+
+        <h2>🔒 Cifrar información</h2>
+
+        <form id="formCifradoHibrido">
+
+            <label>Documento o mensaje</label>
+
+            <textarea id="mensajeHibrido"
+                placeholder="Escribe la información que deseas proteger..."
+                required></textarea>
+
+            <label>Clave pública RSA del destinatario</label>
+
+            <textarea id="publicaHibrido"
+                placeholder="-----BEGIN PUBLIC KEY-----"
+                required></textarea>
+
+            <button type="submit" class="btn-primary" id="btnCifrarHibrido">
+                Cifrar información
+            </button>
+
+        </form>
+
+        <div id="resultadoHibrido" class="hidden">
+
+            <div class="result-box">
+
+                <h3 class="status-success">
+                    ✓ Información cifrada
+                </h3>
+
+                <label>Paquete cifrado</label>
+
+                <textarea id="paqueteHibrido" readonly></textarea>
+
+                <button type="button"
+                    class="btn-secondary"
+                    onclick="copiarPaqueteHibrido()">
+                    Copiar paquete
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DESCIFRAR -->
+
+    <section class="crypto-panel">
+
+        <h2>🔓 Descifrar información</h2>
+
+        <form id="formDescifradoHibrido">
+
+            <label>Paquete cifrado</label>
+
+            <textarea id="paqueteDescifrarHibrido"
+                placeholder="Pega el paquete cifrado completo..."
+                required></textarea>
+
+            <label>Clave privada RSA del destinatario</label>
+
+            <textarea id="privadaHibrido"
+                placeholder="-----BEGIN PRIVATE KEY-----"
+                required></textarea>
+
+            <button type="submit" class="btn-primary" id="btnDescifrarHibrido">
+                Descifrar información
+            </button>
+
+        </form>
+
+        <div id="resultadoDescifradoHibrido" class="result-box hidden">
+
+            <h3 class="status-success">
+                ✓ Información recuperada
+            </h3>
+
+            <label>Mensaje original</label>
+
+            <textarea id="mensajeDescifradoHibrido" readonly></textarea>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMACION -->
+
+    <section class="crypto-panel">
+
+        <h2>📚 Información criptográfica</h2>
+
+        <div class="info-crypto">
+
+            <p><strong>Cifrado simétrico:</strong> AES-256-GCM</p>
+
+            <p><strong>Cifrado asimétrico:</strong> RSA-OAEP</p>
+
+            <p><strong>Función hash:</strong> SHA-256</p>
+
+            <p><strong>Clave AES:</strong> 256 bits</p>
+
+            <p><strong>Propósito:</strong> Confidencialidad e integridad.</p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/hibrido.js') }}"></script>
+
+{% endblock %}

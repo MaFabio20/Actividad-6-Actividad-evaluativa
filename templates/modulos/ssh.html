@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+{% block title %}SSH Seguro | CryptoSafe COLVISEG{% endblock %}
+{% block content %}
+<div class="module-header">
+    <a href="{{ url_for('dashboard') }}" class="back-link">← Volver al panel</a>
+    <span class="tag">AUTENTICACIÓN Y COMUNICACIÓN SEGURA</span>
+    <h1>🔑 Módulo SSH</h1>
+    <p>Genera claves SSH, consulta su huella digital y verifica que las claves pública y privada correspondan al mismo par.</p>
+</div>
+<div class="crypto-container">
+    <section class="crypto-panel">
+        <h2>🔐 Generar claves SSH</h2>
+        <p>Genera un par de claves RSA de 2048 bits para autenticación SSH.</p>
+        <button type="button" id="btnGenerarSSH" class="btn-primary">Generar par de claves</button>
+        <div id="resultadoSSH" class="hidden">
+            <div class="result-box">
+                <h3 class="status-success">✓ Claves generadas</h3>
+                <label>Clave pública SSH</label>
+                <textarea id="clavePublicaSSH" readonly></textarea>
+                <label>Huella digital (Fingerprint)</label>
+                <input type="text" id="fingerprintSSH" readonly>
+                <label>Clave privada SSH</label>
+                <textarea id="clavePrivadaSSH" readonly></textarea>
+                <button type="button" class="btn-secondary" onclick="copiarClavePublicaSSH()">Copiar clave pública</button>
+                <button type="button" class="btn-secondary" onclick="descargarClavePrivadaSSH()">Descargar clave privada</button>
+            </div>
+        </div>
+    </section>
+    <section class="crypto-panel">
+        <h2>🛡️ Verificar par de claves</h2>
+        <form id="formVerificarSSH">
+            <label>Clave privada SSH</label>
+            <textarea id="privadaVerificarSSH" placeholder="Pega aquí la clave privada..." required></textarea>
+            <label>Clave pública SSH</label>
+            <textarea id="publicaVerificarSSH" placeholder="Pega aquí la clave pública..." required></textarea>
+            <button type="submit" class="btn-primary">Verificar correspondencia</button>
+        </form>
+        <div id="resultadoVerificacionSSH" class="result-box hidden"></div>
+    </section>
+    <section class="crypto-panel">
+        <h2>📚 Información criptográfica</h2>
+        <div class="info-crypto">
+            <p><strong>Protocolo:</strong> SSH</p>
+            <p><strong>Algoritmo:</strong> RSA</p>
+            <p><strong>Tamaño de clave:</strong> 2048 bits</p>
+            <p><strong>Huella digital:</strong> SHA-256</p>
+            <p><strong>Clave pública:</strong> Identificación y autenticación.</p>
+            <p><strong>Clave privada:</strong> Debe mantenerse secreta.</p>
+            <p><strong>Propósito:</strong> Autenticación segura.</p>
+        </div>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='js/ssh.js') }}"></script>
+{% endblock %}
